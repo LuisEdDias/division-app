@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Jogo da Gaiola – Divisão Divertida</title>
+    <meta name="description" content="Aprenda divisão pelo método da gaiola! Jogo educativo para o 2º, 3º e 4º ano do ensino fundamental.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="starfield" id="starfield" aria-hidden="true"></div>
+
+    <!-- ═══ HOME ═══ -->
+    <main id="screen-home" class="screen active">
+        <div class="home-hero">
+            <div class="home-rocket">🚀</div>
+            <h1 class="home-title">Jogo da Gaiola</h1>
+            <p class="home-subtitle">Aprenda divisão de um jeito <strong>divertido</strong>!</p>
+        </div>
+        <nav class="home-nav">
+            <button class="btn btn-primary" id="btn-student" onclick="showLevelSelect()" style="font-size: 24px; padding: 16px 32px;">
+                <span>▶️</span> Iniciar
+            </button>
+        </nav>
+    </main>
+
+    <!-- ═══ LEVEL SELECT ═══ -->
+    <section id="screen-level" class="screen">
+        <header class="screen-header">
+            <button class="btn-back" onclick="showHome()">← Voltar</button>
+            <h2>Escolha o Nível</h2>
+        </header>
+        <div class="level-grid">
+            <article class="level-card" id="card-easy" onclick="startGame('easy')" tabindex="0">
+                <div class="level-icon">🌱</div>
+                <h3>Fácil</h3>
+                <p>Até 20 ÷ 2 ou 3<br><em>Divisão exata</em></p>
+                <div class="level-prog">
+                    <div class="level-stars" id="stars-easy">☆☆☆</div>
+                    <div class="prog-bar"><div class="prog-fill" id="fill-easy"></div></div>
+                    <span class="prog-label" id="label-easy">Sem dados</span>
+                </div>
+            </article>
+            <article class="level-card" id="card-medium" onclick="startGame('medium')" tabindex="0">
+                <div class="level-icon">🌟</div>
+                <h3>Médio</h3>
+                <p>Até 99 ÷ 2–5<br><em>Com ou sem resto</em></p>
+                <div class="level-prog">
+                    <div class="level-stars" id="stars-medium">☆☆☆</div>
+                    <div class="prog-bar"><div class="prog-fill" id="fill-medium"></div></div>
+                    <span class="prog-label" id="label-medium">Sem dados</span>
+                </div>
+            </article>
+            <article class="level-card" id="card-hard" onclick="startGame('hard')" tabindex="0">
+                <div class="level-icon">🔥</div>
+                <h3>Difícil</h3>
+                <p>Até 999 ÷ 2–5<br><em>Sempre com resto</em></p>
+                <div class="level-prog">
+                    <div class="level-stars" id="stars-hard">☆☆☆</div>
+                    <div class="prog-bar"><div class="prog-fill" id="fill-hard"></div></div>
+                    <span class="prog-label" id="label-hard">Sem dados</span>
+                </div>
+            </article>
+            <article class="level-card card-challenge" id="card-challenge" onclick="startGame('challenge')" tabindex="0">
+                <div class="level-icon">⭐</div>
+                <h3>Desafio</h3>
+                <p>Decimal ÷ 2, 4 ou 5<br><em>Até 2 casas</em></p>
+                <div class="level-prog">
+                    <div class="level-stars" id="stars-challenge">☆☆☆</div>
+                    <div class="prog-bar"><div class="prog-fill" id="fill-challenge"></div></div>
+                    <span class="prog-label" id="label-challenge">Sem dados</span>
+                </div>
+            </article>
+            <article class="level-card card-custom" id="card-custom" onclick="showCustomInput()" tabindex="0" style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 140, 0, 0.1)); border-color: rgba(255, 215, 0, 0.3);">
+                <div class="level-icon">✏️</div>
+                <h3 style="color: var(--gold)">Conta Personalizada</h3>
+                <p>Crie o seu próprio cálculo!<br><em>Você escolhe os números</em></p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ═══ CUSTOM INPUT ═══ -->
+    <section class="screen" id="screen-custom">
+        <div class="screen-header">
+            <button class="btn-back" onclick="showHome()">← Voltar</button>
+            <h2>Conta Personalizada</h2>
+        </div>
+        
+        <p class="teacher-intro">Digite a conta exata que você quer resolver:</p>
+        
+        <div class="teacher-form">
+            <div class="form-group">
+                <label class="form-lbl">Dividendo (o que vai ser dividido)</label>
+                <input type="number" id="c-dividend" class="form-input" placeholder="ex: 125" min="1" max="999">
+            </div>
+            <div class="form-group">
+                <label class="form-lbl">Divisor (em quantas partes)</label>
+                <input type="number" id="c-divisor" class="form-input" placeholder="ex: 5" min="2" max="9">
+            </div>
+            
+            <div class="form-group" style="margin-top:8px">
+                <label class="form-lbl">Tipo de Divisão</label>
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="c-type" value="integer" checked>
+                        Apenas inteiros (com resto)
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="c-type" value="decimal">
+                        Continuar até decimais
+                    </label>
+                </div>
+            </div>
+
+            <div class="teacher-error" id="custom-error" style="display:none"></div>
+
+            <button class="btn btn-primary" onclick="startCustomGame()" style="margin-top:8px">
+                🚀 Começar Desafio!
+            </button>
+        </div>
+    </section>
+
+    <!-- ═══ GAME ═══ -->
+    <section id="screen-game" class="screen screen-game">
+        <div class="game-topbar">
+            <button class="btn-back" onclick="exitGame()">← Sair</button>
+            <div class="game-badge" id="game-badge">Fácil</div>
+            <div class="score-chip">
+                <span id="chip-val">0</span><span class="chip-icon"> ✓</span>
+            </div>
+        </div>
+
+        <div class="session-bar" id="session-bar">
+            <div class="session-fill" id="session-fill"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="equation">
+                <span class="eq-num" id="eq-dividend">—</span>
+                <span class="eq-sym">÷</span>
+                <span class="eq-num" id="eq-divisor">—</span>
+                <span class="eq-sym">=</span>
+                <span class="eq-result" id="eq-result">?</span>
+                <button class="btn btn-next" id="btn-next" onclick="nextQuestion()" style="display:none; margin-left:12px; font-size:16px; padding:6px 16px;">Próxima ➡</button>
+            </div>
+            <p class="q-hint" id="q-hint">Preencha as caixas da gaiola!</p>
+        </div>
+
+        <div class="cages-scroll" id="cages-scroll">
+            <div class="gaiola" id="gaiola">
+                <!-- LINHA SUPERIOR: dividendo | parede | divisor + quociente -->
+                <div class="gaiola-top">
+                    <div class="g-dividend" id="g-dividend">
+                        <!-- JS: spans .g-dd com cada dígito -->
+                    </div>
+                    <div class="g-cage">
+                        <span class="g-divisor-val" id="g-div-val">—</span>
+                        <div class="g-cage-hbar"></div>
+                        <div class="g-quotient-row" id="g-quotient-row">
+                            <!-- JS: inputs q-0, q-1, …  +  vírgula  +  q-dec-0, … -->
+                        </div>
+                    </div>
+                </div>
+                <!-- CASCATA DE PASSOS (parte inteira) -->
+                <div class="g-steps" id="g-steps">
+                    <!-- JS: divs cage-0, cage-1, … -->
+                </div>
+                <!-- SEPARADOR DECIMAL -->
+                <div class="g-dec-label" id="g-dec-label" style="display:none">
+                    ↓ parte decimal
+                </div>
+                <!-- PASSOS DECIMAIS -->
+                <div class="g-dec-steps" id="g-dec-steps">
+                    <!-- JS: divs cage-dec-0, cage-dec-1, … -->
+                </div>
+            </div>
+        </div>
+
+        <div class="feedback-area">
+            <div class="feedback-msg" id="feedback-msg" role="alert" aria-live="polite"></div>
+            <div class="feedback-actions">
+                <button class="btn btn-hint" id="btn-hint" onclick="showAnswer()" style="display:none">💡 Ver Resposta</button>
+            </div>
+        </div>
+
+        <div class="vkbd">
+            <div class="vkbd-grid">
+                <button class="vkey" onclick="pressKey('7')">7</button>
+                <button class="vkey" onclick="pressKey('8')">8</button>
+                <button class="vkey" onclick="pressKey('9')">9</button>
+                <button class="vkey" onclick="pressKey('4')">4</button>
+                <button class="vkey" onclick="pressKey('5')">5</button>
+                <button class="vkey" onclick="pressKey('6')">6</button>
+                <button class="vkey" onclick="pressKey('1')">1</button>
+                <button class="vkey" onclick="pressKey('2')">2</button>
+                <button class="vkey" onclick="pressKey('3')">3</button>
+                <button class="vkey vkey-wide" onclick="pressKey('0')">0</button>
+                <button class="vkey vkey-del" onclick="pressKey('del')">⌫</button>
+                <button class="vkey vkey-ok" onclick="confirmInput()">✓</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="confetti-layer" aria-hidden="true"></div>
+    <div id="overlay-layer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
